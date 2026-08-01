@@ -1,0 +1,81 @@
+import { createClient } from '@/lib/supabase-server';
+import type { Admin } from '@/types';
+
+/**
+ * Checks whether the current request has an authenticated Supabase session.
+ * Returns the user object if authenticated, or null if not.
+ * Use this in API route handlers to protect endpoints.
+ */
+export async function getAuthenticatedUser() {
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  return user;
+}
+
+/**
+ * Requires an authenticated session. Returns the user if authenticated,
+ * otherwise returns null (the caller should respond with 401).
+ */
+export async function requireAuth() {
+  const user = await getAuthenticatedUser();
+  return user;
+}
+
+/**
+ * Returns the admin profile for the authenticated user, if one exists.
+ * Currently the admin record lives in Supabase Auth; this returns
+ * a normalized Admin object derived from the auth user.
+ */
+export async function getAdminProfile(): Promise<Admin | null> {
+  const user = await getAuthenticatedUser();
+  if (!user) return null;
+
+  return {
+    id: user.id,
+    full_name: user.user_metadata?.full_name || 'Administrator',
+    email: user.email ?? '',
+    role: (user.user_metadata?.role as Admin['role']) || 'admin',
+    created_at: user.created_at ?? new Date().toISOString(),
+    updated_at: user.updated_at ?? new Date().toISOString(),
+  };
+}
+
+/**
+ * Sends a 401 JSON response.
+ */
+export function unauthorizedResponse() {
+  return Response.json(
+    { error: 'Authentication required' },
+    { status: 401 }
+  );
+}
+
+/**
+ * Sends a 403 JSON response.
+ */
+export function forbiddenResponse(message = 'Insufficient permissions') {
+  return Response.json({ error: message }, { status: 403 });
+}
+
+/**
+ * Sends a 404 JSON response.
+ */
+export function notFoundResponse(message = 'Resource not found') {
+  return Response.json({ error: message }, { status: 404 });
+}
+
+/**
+ * Sends a 500 JSON response.
+ */
+export function serverErrorResponse(message = 'Internal server error') {
+  return Response.json({ error: message }, { status: 500 });
+}
+
+/**
+ * Sends a 400 JSON response for validation errors.
+ */
+export function badRequestResponse(message: string) {
+  return Response.json({ error: message }, { status: 400 });
+}

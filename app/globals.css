@@ -1,0 +1,186 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode - logistics brand */
+    --background: 0 0% 100%;
+    --foreground: 213 65% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 213 65% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 65% 14%;
+
+    /* Primary Blue #0B63CE */
+    --primary: 214 92% 43%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Dark Navy #081C3A */
+    --navy: 213 73% 13%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 213 65% 14%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Accent Green for success */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Accent Orange for warnings */
+    --warning: 28 95% 53%;
+    --warning-foreground: 0 0% 100%;
+
+    --accent: 214 92% 43%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 214 92% 43%;
+
+    --chart-1: 214 92% 43%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 28 95% 53%;
+    --chart-4: 213 73% 13%;
+    --chart-5: 280 65% 60%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Dark mode - deep navy theme */
+    --background: 213 60% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 213 50% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 213 50% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 214 92% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --navy: 213 73% 18%;
+
+    --secondary: 213 40% 16%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 213 40% 16%;
+    --muted-foreground: 215 20% 65%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 28 95% 53%;
+    --warning-foreground: 0 0% 100%;
+
+    --accent: 214 92% 53%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 35% 20%;
+    --input: 213 35% 20%;
+    --ring: 214 92% 53%;
+
+    --chart-1: 214 92% 53%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 28 95% 53%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+}
+
+@layer utilities {
+  .text-navy {
+    color: hsl(var(--navy));
+  }
+  .bg-navy {
+    background-color: hsl(var(--navy));
+  }
+  .text-success {
+    color: hsl(var(--success));
+  }
+  .bg-success {
+    background-color: hsl(var(--success));
+  }
+  .text-warning {
+    color: hsl(var(--warning));
+  }
+  .bg-warning {
+    background-color: hsl(var(--warning));
+  }
+  .border-success {
+    border-color: hsl(var(--success));
+  }
+  .border-warning {
+    border-color: hsl(var(--warning));
+  }
+
+  /* Hero gradient overlay */
+  .hero-overlay {
+    background: linear-gradient(
+      135deg,
+      hsl(213 73% 13% / 0.92) 0%,
+      hsl(213 73% 13% / 0.75) 50%,
+      hsl(214 92% 43% / 0.6) 100%
+    );
+  }
+
+  .grid-pattern {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .shadow-card {
+    box-shadow:
+      0 1px 2px 0 hsl(213 65% 14% / 0.04),
+      0 4px 16px -2px hsl(213 65% 14% / 0.08);
+  }
+  .shadow-card-lg {
+    box-shadow:
+      0 4px 8px -2px hsl(213 65% 14% / 0.06),
+      0 12px 32px -4px hsl(213 65% 14% / 0.12);
+  }
+  .shadow-glow {
+    box-shadow: 0 0 40px -8px hsl(214 92% 43% / 0.45);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.6);
+}

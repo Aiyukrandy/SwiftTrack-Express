@@ -93,7 +93,7 @@ export default function FAQPage() {
             </div>
             <h2 className="text-2xl font-bold text-foreground">Still Have Questions?</h2>
             <p className="mt-2 text-muted-foreground">
-              Our 24/7 support team is here to help with any questions you might have.
+              Our team is here to help with any questions you might have.
             </p>
             <Button asChild className="mt-6">
               <Link href="/contact">Contact Support</Link>

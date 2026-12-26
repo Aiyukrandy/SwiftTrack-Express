@@ -3,6 +3,9 @@ import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+const escapeHtml = (value: unknown) =>
+  String(value ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 export async function POST(req: Request) {
   try {
     const { name, email, subject, message } = await req.json();
@@ -15,13 +18,13 @@ export async function POST(req: Request) {
       html: `
         <h2>New Contact Form Submission</h2>
 
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Subject:</strong> ${subject}</p>
+        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
 
         <hr/>
 
-        <p>${message}</p>
+        <p>${escapeHtml(message)}</p>
       `,
     });
 

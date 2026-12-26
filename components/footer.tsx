@@ -2,16 +2,10 @@ import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import {
   Mail,
-  Phone,
-  MapPin,
   Linkedin,
   Twitter,
   Facebook,
   Instagram,
-  Shield,
-  Truck,
-  Globe,
-  Clock,
 } from 'lucide-react';
 
 const companyLinks = [
@@ -37,28 +31,6 @@ const serviceLinks = [
 export function Footer() {
   return (
     <footer className="border-t border-border bg-navy text-white">
-      {/* Trust bar */}
-      <div className="border-b border-white/10">
-        <div className="container mx-auto grid grid-cols-2 gap-6 px-4 py-8 md:grid-cols-4 lg:px-6">
-          {[
-            { icon: Shield, title: 'Secure Handling', desc: 'Insured & tracked' },
-            { icon: Truck, title: 'Fast Delivery', desc: 'On-time, every time' },
-            { icon: Globe, title: 'Worldwide Reach', desc: '190+ countries' },
-            { icon: Clock, title: '24/7 Support', desc: 'Always available' },
-          ].map((item) => (
-            <div key={item.title} className="flex items-center gap-3">
-              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-white/10">
-                <item.icon className="h-5 w-5 text-primary-foreground" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold">{item.title}</p>
-                <p className="text-xs text-white/60">{item.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* Main footer */}
       <div className="container mx-auto px-4 py-12 lg:px-6">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
@@ -66,9 +38,7 @@ export function Footer() {
           <div className="lg:col-span-2">
             <Logo variant="dark" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
-              SwiftTrack Express delivers excellence in global logistics. We connect
-              businesses and individuals across 190+ countries with reliable,
-              real-time tracked shipping solutions.
+              Shipment registration and status tracking.
             </p>
             <div className="mt-6 flex gap-3">
               {[
@@ -133,16 +103,6 @@ export function Footer() {
               Contact
             </h3>
             <ul className="space-y-3">
-              <li className="flex items-start gap-2.5 text-sm text-white/60">
-                <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary-foreground" />
-                <span>120 Global Logistics Plaza, Rotterdam, Netherlands</span>
-              </li>
-              <li className="flex items-center gap-2.5 text-sm text-white/60">
-                <Phone className="h-4 w-4 flex-shrink-0 text-primary-foreground" />
-                <a href="tel:+31101234567" className="hover:text-primary-foreground">
-                  +31 10 123 4567
-                </a>
-              </li>
               <li className="flex items-center gap-2.5 text-sm text-white/60">
                 <Mail className="h-4 w-4 flex-shrink-0 text-primary-foreground" />
                 <a

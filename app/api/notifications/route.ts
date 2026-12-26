@@ -107,8 +107,7 @@ export async function DELETE(request: NextRequest) {
   if (error instanceof Error) {
     return Response.json(
       {
-        error: error.message,
-        stack: error.stack,
+        error: 'Internal server error',
       },
       { status: 500 }
     );
@@ -116,7 +115,7 @@ export async function DELETE(request: NextRequest) {
 
   return Response.json(
     {
-      error: String(error),
+      error: 'Internal server error',
     },
     { status: 500 }
   );

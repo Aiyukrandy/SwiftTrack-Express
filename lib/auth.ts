@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase-server';
+import { createAdminClient } from '@/lib/supabase-admin';
 import type { Admin } from '@/types';
 
 /**
@@ -15,11 +16,21 @@ export async function getAuthenticatedUser() {
 }
 
 /**
- * Requires an authenticated session. Returns the user if authenticated,
- * otherwise returns null (the caller should respond with 401).
+ * Requires a signed-in admin. Being signed in is not enough: the account must be
+ * listed in admin_users, because anyone can register a Supabase account.
+ * Returns null otherwise (the caller should respond with 401).
  */
 export async function requireAuth() {
   const user = await getAuthenticatedUser();
+  if (!user) return null;
+
+  const { data, error } = await createAdminClient()
+    .from('admin_users')
+    .select('user_id')
+    .eq('user_id', user.id)
+    .maybeSingle();
+  if (error || !data) return null;
+
   return user;
 }
 

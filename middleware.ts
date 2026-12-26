@@ -28,19 +28,30 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
+  // Signed in is not enough — the account must be listed in admin_users
+  let isAdmin = false;
+  if (user) {
+    const { data } = await supabase
+      .from('admin_users')
+      .select('user_id')
+      .eq('user_id', user.id)
+      .maybeSingle();
+    isAdmin = !!data;
+  }
+
   // Protect /admin/dashboard and other protected admin routes (not /admin/login)
   const isAdminProtected =
     request.nextUrl.pathname.startsWith('/admin') &&
     !request.nextUrl.pathname.startsWith('/admin/login');
 
-  if (isAdminProtected && !user) {
+  if (isAdminProtected && !isAdmin) {
     const redirectUrl = new URL('/admin/login', request.url);
     redirectUrl.searchParams.set('redirect', request.nextUrl.pathname);
     return NextResponse.redirect(redirectUrl);
   }
 
   // If already logged in and visiting login page, redirect to dashboard
-  if (request.nextUrl.pathname === '/admin/login' && user) {
+  if (request.nextUrl.pathname === '/admin/login' && isAdmin) {
     return NextResponse.redirect(new URL('/admin/dashboard', request.url));
   }
 

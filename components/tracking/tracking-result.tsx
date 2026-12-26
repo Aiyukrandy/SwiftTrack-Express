@@ -15,7 +15,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { ShipmentTimeline } from '@/components/tracking/timeline';
 import { TrackingMap } from '@/components/tracking/tracking-map';
-import type { ShipmentWithEvents } from '@/types';
+import type { PublicShipment } from '@/types';
 import {
   statusLabels,
   shippingMethodLabels,
@@ -34,7 +34,7 @@ const statusSteps = [
   { key: 'delivered', label: 'Delivered' },
 ];
 
-export function TrackingResult({ shipment }: { shipment: ShipmentWithEvents }) {
+export function TrackingResult({ shipment }: { shipment: PublicShipment }) {
   const progress = getProgressPercent(shipment.status);
   const colors = getStatusColor(shipment.status);
   const currentStepIndex = statusSteps.findIndex((s) => s.key === shipment.status);
@@ -206,28 +206,6 @@ export function TrackingResult({ shipment }: { shipment: ShipmentWithEvents }) {
     );
   })}
 </div>
-
-            {/* Sender / Recipient */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-border bg-muted/30 p-4">
-                <p className="mb-1 text-xs font-medium text-muted-foreground">From</p>
-                <p className="text-sm font-semibold text-foreground">
-                  {shipment.sender_name}
-                </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {shipment.sender_address}
-                </p>
-              </div>
-              <div className="rounded-xl border border-border bg-muted/30 p-4">
-                <p className="mb-1 text-xs font-medium text-muted-foreground">To</p>
-                <p className="text-sm font-semibold text-foreground">
-                  {shipment.recipient_name}
-                </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {shipment.recipient_address}
-                </p>
-              </div>
-            </div>
 
             {shipment.actual_delivery && (
               <div className="flex items-center gap-2 rounded-xl bg-success/10 p-3 text-sm text-success">

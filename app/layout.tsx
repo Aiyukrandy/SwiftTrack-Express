@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: '%s | SwiftTrack Express',
   },
   description:
-    'Track your shipments in real time with SwiftTrack Express. Air, road, sea, and express freight logistics trusted by businesses worldwide.',
+    'Look up the latest recorded status of your SwiftTrack Express shipment.',
   keywords: [
     'shipment tracking',
     'package tracking',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     siteName: 'SwiftTrack Express',
     title: 'SwiftTrack Express — Global Shipment & Package Tracking',
     description:
-      'Track your shipments in real time with SwiftTrack Express. Air, road, sea, and express freight logistics trusted by businesses worldwide.',
+      'Look up the latest recorded status of your SwiftTrack Express shipment.',
     images: [
       {
         url: 'https://images.pexels.com/photos/4456574/pexels-photo-4456574.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop',
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'SwiftTrack Express — Global Shipment & Package Tracking',
     description:
-      'Track your shipments in real time with SwiftTrack Express. Air, road, sea, and express freight logistics trusted by businesses worldwide.',
+      'Look up the latest recorded status of your SwiftTrack Express shipment.',
     images: [
       'https://images.pexels.com/photos/4456574/pexels-photo-4456574.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop',
     ],

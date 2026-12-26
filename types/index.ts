@@ -325,3 +325,46 @@ export interface SearchInput {
   page?: number;
   perPage?: number;
 }
+
+// ---- Live Chat ----
+
+export type ChatConversationStatus = 'open' | 'resolved';
+export type ChatSender = 'customer' | 'admin';
+
+export interface ChatMessage {
+  id: string;
+  conversation_id: string;
+  sender: ChatSender;
+  sender_name: string | null;
+  body: string;
+  created_at: string;
+}
+
+// Shape returned to the customer widget (never includes secrets of other conversations)
+export interface CustomerChatConversation {
+  id: string;
+  customer_name: string;
+  status: ChatConversationStatus;
+  channel_key: string;
+  admin_last_read_at: string | null;
+  customer_last_read_at: string | null;
+  created_at: string;
+}
+
+// Shape used in the admin inbox
+export interface AdminChatConversation {
+  id: string;
+  customer_name: string;
+  customer_email: string | null;
+  customer_phone: string | null;
+  tracking_number: string | null;
+  status: ChatConversationStatus;
+  last_message_at: string;
+  last_message_preview: string | null;
+  last_message_sender: ChatSender | null;
+  admin_last_read_at: string | null;
+  customer_last_read_at: string | null;
+  resolved_at: string | null;
+  created_at: string;
+  unread_count: number;
+}

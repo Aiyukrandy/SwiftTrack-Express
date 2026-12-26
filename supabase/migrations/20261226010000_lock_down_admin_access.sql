@@ -7,7 +7,10 @@
 - Closes customers, notes, notifications and the activity log to the public.
 - No rows are changed or deleted. Public SELECT on shipments and shipment_history is
   left in place because the previous tracking page reads them directly; step 2 closes it.
+- Runs as one transaction: if any check fails, nothing is applied.
 */
+
+BEGIN;
 
 CREATE SCHEMA IF NOT EXISTS backup_20261226;
 REVOKE ALL ON SCHEMA backup_20261226 FROM PUBLIC, anon, authenticated;
@@ -29,11 +32,26 @@ DROP POLICY IF EXISTS "read_own_admin_row" ON public.admin_users;
 CREATE POLICY "read_own_admin_row" ON public.admin_users
   FOR SELECT TO authenticated USING (user_id = (SELECT auth.uid()));
 
--- Only accounts that already appear in the admin activity log are admins.
+-- The site's owner account. The activity log was writable by anyone and sign-up was open,
+-- so a log entry alone proves nothing: the account must also predate August 2026.
 INSERT INTO public.admin_users (user_id)
 SELECT u.id FROM auth.users u
-WHERE EXISTS (SELECT 1 FROM public.admin_activity a WHERE lower(a.actor_email) = lower(u.email))
+WHERE u.created_at < '2026-08-01'
+  AND EXISTS (SELECT 1 FROM public.admin_activity a WHERE lower(a.actor_email) = lower(u.email))
 ON CONFLICT DO NOTHING;
+GRANT SELECT, INSERT, DELETE ON public.admin_users TO service_role;
+
+-- Stop here, applying nothing, rather than lock the owner out or keep a bad backup.
+DO $$
+DECLARE n int; t text; missing int;
+BEGIN
+  SELECT count(*) INTO n FROM public.admin_users;
+  IF n <> 1 THEN RAISE EXCEPTION 'Expected exactly 1 admin, found %. Nothing was applied.', n; END IF;
+  FOREACH t IN ARRAY ARRAY['shipments','shipment_history','shipment_notes','customers','admin_notifications','admin_activity'] LOOP
+    EXECUTE format('SELECT count(*) FROM (SELECT * FROM public.%I EXCEPT SELECT * FROM backup_20261226.%I) d', t, t) INTO missing;
+    IF missing > 0 THEN RAISE EXCEPTION 'Backup of % does not match (% rows). Nothing was applied.', t, missing; END IF;
+  END LOOP;
+END $$;
 
 CREATE OR REPLACE FUNCTION public.is_admin() RETURNS boolean
 LANGUAGE sql STABLE SECURITY INVOKER SET search_path = ''
@@ -55,3 +73,5 @@ BEGIN
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', 'public_select_' || t, t);
   END LOOP;
 END $$;
+
+COMMIT;

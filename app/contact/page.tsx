@@ -148,7 +148,7 @@ const onSubmit = async (data: ContactFormValues) => {
             >
               <h2 className="text-2xl font-bold text-foreground">Send a Message</h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                Fill out the form below and we&apos;ll respond within 24 hours.
+                Fill out the form below to send us a message.
               </p>
 
               {submitted ? (
@@ -218,7 +218,7 @@ const onSubmit = async (data: ContactFormValues) => {
                           <FormItem>
                             <FormLabel>Phone</FormLabel>
                             <FormControl>
-                              <Input placeholder="+31 10 123 4567" {...field} />
+                              <Input placeholder="Your phone number" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>

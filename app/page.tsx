@@ -5,10 +5,9 @@ import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Star } from 'lucide-react';
 import { SiteLayout } from '@/components/site-layout';
 import { TrackBox } from '@/components/track-box';
-import { CountUp } from '@/components/count-up';
 import { SectionHeading } from '@/components/section-heading';
 import { getIcon } from '@/utils/icons';
-import { stats, services, whyChooseUs } from '@/lib/data';
+import { services, whyChooseUs } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 
 export default function HomePage() {
@@ -36,7 +35,7 @@ export default function HomePage() {
               className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm"
             >
               <span className="flex h-2 w-2 rounded-full bg-success" />
-              Trusted by 50,000+ businesses worldwide
+              Shipment tracking
             </motion.div>
 
             <motion.h1
@@ -47,7 +46,7 @@ export default function HomePage() {
             >
               Track Your Shipments
               <span className="block bg-gradient-to-r from-blue-300 to-white bg-clip-text text-transparent">
-                Anywhere in the World
+                In One Place
               </span>
             </motion.h1>
 
@@ -57,9 +56,8 @@ export default function HomePage() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/80"
             >
-              Real-time package tracking across 190+ countries. Enter your tracking
-              number below to see your shipment&apos;s live status, location, and
-              estimated delivery.
+              Enter your tracking number below to see the latest status recorded for
+              your shipment.
             </motion.p>
 
             {/* Tracking box */}
@@ -83,39 +81,6 @@ export default function HomePage() {
                 STX-****-***135
               </span>
             </motion.p>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ ANIMATED STATS ============ */}
-      <section className="border-b border-border bg-background py-16 lg:py-20">
-        <div className="container mx-auto px-4 lg:px-6">
-          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-            {stats.map((stat, index) => {
-              const Icon = getIcon(stat.icon);
-              const numValue = parseFloat(stat.value);
-              const decimals = stat.value.includes('.') ? 1 : 0;
-              return (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="rounded-2xl border border-border bg-card p-6 text-center shadow-card transition-shadow hover:shadow-card-lg"
-                >
-                  <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-                    <Icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <div className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                    <CountUp end={numValue} suffix={stat.suffix} decimals={decimals} />
-                  </div>
-                  <p className="mt-2 text-sm font-medium text-muted-foreground">
-                    {stat.label}
-                  </p>
-                </motion.div>
-              );
-            })}
           </div>
         </div>
       </section>

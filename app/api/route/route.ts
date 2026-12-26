@@ -26,6 +26,8 @@ export async function POST(req: Request) {
             [originLng, originLat],
             [destinationLng, destinationLat],
           ],
+          // Public coordinates are rounded, so allow snapping to the nearest road
+          radiuses: [-1, -1],
         }),
       }
     );

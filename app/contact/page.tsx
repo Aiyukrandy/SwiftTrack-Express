@@ -8,9 +8,6 @@ import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import {
   Mail,
-  Phone,
-  MapPin,
-  Clock,
   Send,
   CheckCircle2,
 } from 'lucide-react';
@@ -40,24 +37,9 @@ type ContactFormValues = z.infer<typeof contactSchema>;
 
 const contactInfo = [
   {
-    icon: MapPin,
-    title: 'Visit Us',
-    lines: ['120 Global Logistics Plaza', 'Rotterdam, Netherlands'],
-  },
-  {
-    icon: Phone,
-    title: 'Call Us',
-    lines: ['+31 10 123 4567', 'Mon–Fri, 24/7 support'],
-  },
-  {
     icon: Mail,
     title: 'Email Us',
-    lines: ['swiift.expresss@gmail.com', 'We reply within 24 hours'],
-  },
-  {
-    icon: Clock,
-    title: 'Business Hours',
-    lines: ['24/7 Customer Support', '365 days a year'],
+    lines: ['swiift.expresss@gmail.com', 'Or use the form below'],
   },
 ];
 
@@ -117,8 +99,8 @@ const onSubmit = async (data: ContactFormValues) => {
               Get in Touch
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-              Have a question about your shipment or our services? Our team is
-              available 24/7 to help.
+              Have a question about your shipment or our services? Send us
+              a message.
             </p>
           </motion.div>
         </div>
@@ -308,20 +290,9 @@ const onSubmit = async (data: ContactFormValues) => {
                 <div className="absolute inset-0 grid-pattern opacity-30" />
                 <img
                   src="/images/rott.jpg"
-                  alt="Rotterdam port location"
+                  alt="Shipping port"
                   className="h-full w-full object-cover opacity-60"
                 />
-                <div className="absolute inset-0 flex items-end p-6">
-                  <div className="rounded-xl bg-white/10 p-4 backdrop-blur-md">
-                    <div className="flex items-center gap-2 text-white">
-                      <MapPin className="h-5 w-5 text-primary-foreground" />
-                      <span className="font-semibold">SwiftTrack Express HQ</span>
-                    </div>
-                    <p className="mt-1 text-sm text-white/70">
-                      120 Global Logistics Plaza, Rotterdam, Netherlands
-                    </p>
-                  </div>
-                </div>
               </div>
             </motion.div>
           </div>

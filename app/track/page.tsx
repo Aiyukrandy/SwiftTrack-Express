@@ -9,14 +9,13 @@ import { TrackingResult } from '@/components/tracking/tracking-result';
 import { TrackingNotFound } from '@/components/tracking/tracking-not-found';
 import { TrackingResultSkeleton } from '@/components/skeletons';
 import { Spinner } from '@/components/ui/spinner';
-import { createClient } from '@/lib/supabase-browser';
-import type { ShipmentWithEvents } from '@/types';
+import type { PublicShipment } from '@/types';
 
 function TrackContent() {
   const searchParams = useSearchParams();
   const trackingNumber = searchParams.get('number') || '';
 
-  const [shipment, setShipment] = useState<ShipmentWithEvents | null>(null);
+  const [shipment, setShipment] = useState<PublicShipment | null>(null);
   const [loading, setLoading] = useState(false);
   const [notFound, setNotFound] = useState(false);
   const [searched, setSearched] = useState(false);
@@ -35,39 +34,18 @@ function TrackContent() {
       setNotFound(false);
       setShipment(null);
 
-      const supabase = createClient();
-
-      // Fetch the shipment by tracking number
-      const { data: shipmentData, error: shipmentError } = await supabase
-        .from('shipments')
-        .select('*')
-        .eq('tracking_number', trackingNumber.trim().toUpperCase())
-        .maybeSingle();
-
-      if (shipmentError || !shipmentData) {
+      try {
+        const res = await fetch(
+          `/api/shipments/track?number=${encodeURIComponent(trackingNumber.trim())}`,
+          { cache: 'no-store' }
+        );
+        if (res.ok) setShipment(await res.json());
+        else setNotFound(true);
+      } catch {
         setNotFound(true);
+      } finally {
         setLoading(false);
-        return;
       }
-
-      // Fetch shipment history (replaces the old tracking_events table)
-      const { data: historyData, error: historyError } = await supabase
-        .from('shipment_history')
-        .select('*')
-        .eq('shipment_id', shipmentData.id)
-        .order('event_time', { ascending: false });
-
-      if (historyError) {
-        setNotFound(true);
-        setLoading(false);
-        return;
-      }
-
-      setShipment({
-        ...shipmentData,
-        events: historyData || [],
-      });
-      setLoading(false);
     };
 
     fetchShipment();
@@ -91,8 +69,8 @@ function TrackContent() {
               Shipment Tracking
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
-              Enter your tracking number to see real-time status, location, and
-              delivery estimates for your package.
+              Enter your tracking number to see the latest recorded status, location
+              and delivery estimate for your package.
             </p>
           </motion.div>
 

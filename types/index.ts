@@ -180,6 +180,26 @@ export interface ShipmentWithEvents extends Shipment {
   events: ShipmentHistoryEntry[];
 }
 
+// What the public tracking page receives: no names, contact details or street addresses
+export type PublicShipment = Pick<
+  Shipment,
+  | 'tracking_number'
+  | 'status'
+  | 'origin'
+  | 'destination'
+  | 'current_location'
+  | 'origin_lat'
+  | 'origin_lng'
+  | 'destination_lat'
+  | 'destination_lng'
+  | 'current_lat'
+  | 'current_lng'
+  | 'shipping_method'
+  | 'weight'
+  | 'estimated_delivery'
+  | 'actual_delivery'
+> & { events: ShipmentHistoryEntry[] };
+
 // ---- UI / Misc ----
 
 export interface ServiceItem {

@@ -20,7 +20,6 @@ import {
   X,
   ChevronDown,
   ShieldCheck,
-  MessageSquare,
 } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -43,7 +42,6 @@ const navItems = [
   { href: '/admin/dashboard/tracking', label: 'Tracking Updates', icon: Activity },
   { href: '/admin/dashboard/analytics', label: 'Analytics', icon: BarChart3 },
   { href: '/admin/dashboard/notifications', label: 'Notifications', icon: Bell },
-  { href: '/admin/dashboard/chat', label: 'Live Chat', icon: MessageSquare },
   { href: '/admin/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -76,7 +74,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const [notifications, setNotifications] = useState<AdminNotification[]>([]);
   const [unread, setUnread] = useState(0);
   const [notifLoading, setNotifLoading] = useState(false);
-  const [chatUnread, setChatUnread] = useState(0);
   const notifRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
   const now = useNow();
@@ -98,28 +95,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (user) loadNotifications();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, pathname]);
-
-  // Live chat unread badge (conversations with unread customer messages)
-  useEffect(() => {
-    if (!user) return;
-    let cancelled = false;
-    const loadChatUnread = async () => {
-      try {
-        const res = await fetch('/api/admin/chat?status=open', { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!cancelled) setChatUnread(data.unread_conversations || 0);
-      } catch {
-        // ignore — badge is best-effort
-      }
-    };
-    loadChatUnread();
-    const t = setInterval(loadChatUnread, 20000);
-    return () => {
-      cancelled = true;
-      clearInterval(t);
-    };
   }, [user, pathname]);
 
   // Close dropdowns on outside click
@@ -194,11 +169,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               {item.label === 'Notifications' && unread > 0 && (
                 <span className="ml-auto flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-white">
                   {unread > 99 ? '99+' : unread}
-                </span>
-              )}
-              {item.label === 'Live Chat' && chatUnread > 0 && (
-                <span className="ml-auto flex h-5 min-w-[20px] items-center justify-center rounded-full bg-destructive px-1.5 text-[10px] font-bold text-white">
-                  {chatUnread > 99 ? '99+' : chatUnread}
                 </span>
               )}
             </Link>
